@@ -121,7 +121,7 @@ def cli(
                 + "\n\nUse --allow-special to allow special tokens"
             )
         raise click.ClickException(ex_str)
-    if truncate:
+    if truncate is not None:
         tokens = tokens[:truncate]
 
     if encode_tokens:
@@ -129,7 +129,7 @@ def cli(
             click.echo(encoding.decode_tokens_bytes(tokens))
         else:
             click.echo(" ".join(str(t) for t in tokens))
-    elif truncate:
+    elif truncate is not None:
         click.echo(encoding.decode(tokens), nl=False)
     else:
         click.echo(len(tokens))
