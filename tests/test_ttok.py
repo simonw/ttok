@@ -179,3 +179,11 @@ def test_ttok_list_models():
     assert lines.index("ft:gpt-4o* (o200k_base)") < lines.index(
         "ft:gpt-4* (cl100k_base)"
     )
+
+
+@pytest.mark.parametrize("args", [["--decode"], ["--decode", "--tokens"]])
+@pytest.mark.parametrize("token", ["999999", "4294967296"])
+def test_invalid_token_id(args, token):
+    result = CliRunner().invoke(cli, args, input=token)
+    assert result.exit_code == 1
+    assert "Error: Invalid token ID" in result.output
