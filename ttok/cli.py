@@ -99,11 +99,15 @@ def cli(
             text = input_text
 
     if decode_tokens:
-        tokens = [int(token) for token in re.findall(r"\d+", text)]
-        if as_tokens:
-            click.echo(encoding.decode_tokens_bytes(tokens))
-        else:
-            click.echo(encoding.decode(tokens))
+        try:
+            tokens = [int(token) for token in re.findall(r"\d+", text)]
+            if as_tokens:
+                decoded = encoding.decode_tokens_bytes(tokens)
+            else:
+                decoded = encoding.decode(tokens)
+        except (KeyError, OverflowError, ValueError) as exc:
+            raise click.ClickException(f"Invalid token ID for model {model}") from exc
+        click.echo(decoded)
         return
 
     # Tokenize it
