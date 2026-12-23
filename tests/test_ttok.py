@@ -179,3 +179,16 @@ def test_ttok_list_models():
     assert lines.index("ft:gpt-4o* (o200k_base)") < lines.index(
         "ft:gpt-4* (cl100k_base)"
     )
+
+
+def test_decode_rejects_negative_token_ids():
+    runner = CliRunner()
+    result = runner.invoke(cli, ["--decode", "--", "-1"])
+    assert result.exit_code != 0
+    assert "cannot be negative" in result.output
+
+
+def test_decode_positive_token_still_works():
+    runner = CliRunner()
+    result = runner.invoke(cli, ["--decode", "--", "1"])
+    assert result.exit_code == 0

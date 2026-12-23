@@ -99,7 +99,9 @@ def cli(
             text = input_text
 
     if decode_tokens:
-        tokens = [int(token) for token in re.findall(r"\d+", text)]
+        tokens = [int(token) for token in re.findall(r"-?\d+", text)]
+        if any(token < 0 for token in tokens):
+            raise click.ClickException("Token IDs cannot be negative")
         if as_tokens:
             click.echo(encoding.decode_tokens_bytes(tokens))
         else:
