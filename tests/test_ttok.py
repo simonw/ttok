@@ -97,6 +97,17 @@ def test_ttok_truncate(args, expected_text, expected_tokens):
     assert encoded.output.strip() == expected_tokens
 
 
+@pytest.mark.parametrize(
+    "text,limit,expected",
+    [("x🍰", 2, "x"), ("x🍰", 3, "x🍰"), ("x�🍰", 3, "x�")],
+)
+def test_truncate_partial_character(text, limit, expected):
+    # In o200k_base, the UTF-8 bytes for 🍰 span two tokens.
+    result = CliRunner().invoke(cli, [text, "-m", "gpt-5", "-t", str(limit)])
+    assert result.exit_code == 0
+    assert result.output == expected
+
+
 @pytest.mark.parametrize("use_stdin", (True, False))
 @pytest.mark.parametrize("use_extra_args", (True, False))
 def test_ttok_file(use_stdin, use_extra_args, tmp_path):

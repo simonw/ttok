@@ -130,6 +130,8 @@ def cli(
         else:
             click.echo(" ".join(str(t) for t in tokens))
     elif truncate:
-        click.echo(encoding.decode(tokens), nl=False)
+        # A token boundary can fall inside a UTF-8 character; only emit the
+        # complete text prefix, without introducing a replacement character.
+        click.echo(encoding.decode(tokens, errors="ignore"), nl=False)
     else:
         click.echo(len(tokens))
