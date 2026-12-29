@@ -285,16 +285,16 @@ Usage: ttok [OPTIONS] [PROMPT]...
       ttok --list-models
 
 Options:
-  --version               Show the version and exit.
+  --version                     Show the version and exit.
   -i, --input FILENAME
-  -t, --truncate INTEGER  Truncate to this many tokens
-  -m, --model TEXT        Which model to use  [default: gpt-5]
-  --encode                Output token integers
-  --decode                Convert token integers to text
-  --tokens                Output full tokens
-  --allow-special         Do not error on special tokens
-  --list-models           List model names and prefixes and exit
-  --help                  Show this message and exit.
+  -t, --truncate INTEGER RANGE  Truncate to this many tokens  [x>=0]
+  -m, --model TEXT              Which model to use  [default: gpt-5]
+  --encode                      Output token integers
+  --decode                      Convert token integers to text
+  --tokens                      Output full tokens
+  --allow-special               Do not error on special tokens
+  --list-models                 List model names and prefixes and exit
+  --help                        Show this message and exit.
 
 ```
 <!-- [[[end]]] -->
