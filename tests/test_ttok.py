@@ -97,6 +97,15 @@ def test_ttok_truncate(args, expected_text, expected_tokens):
     assert encoded.output.strip() == expected_tokens
 
 
+@pytest.mark.parametrize("options", ([], ["--encode"], ["--tokens"]))
+def test_ttok_truncate_negative(options):
+    result = CliRunner().invoke(cli, ["hello", "world", "-t", "-1"] + options)
+    assert result.exit_code == 2
+    assert "Invalid value for" in result.output
+    assert "--truncate" in result.output
+    assert "-1" in result.output
+
+
 @pytest.mark.parametrize("use_stdin", (True, False))
 @pytest.mark.parametrize("use_extra_args", (True, False))
 def test_ttok_file(use_stdin, use_extra_args, tmp_path):

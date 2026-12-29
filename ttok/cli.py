@@ -9,7 +9,11 @@ import tiktoken
 @click.argument("prompt", nargs=-1)
 @click.option("-i", "--input", "input", type=click.File("r"))
 @click.option(
-    "-t", "--truncate", "truncate", type=int, help="Truncate to this many tokens"
+    "-t",
+    "--truncate",
+    "truncate",
+    type=click.IntRange(min=0),
+    help="Truncate to this many tokens",
 )
 @click.option(
     "-m", "--model", default="gpt-5", show_default=True, help="Which model to use"
