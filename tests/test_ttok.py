@@ -192,3 +192,11 @@ def test_decode_positive_token_still_works():
     runner = CliRunner()
     result = runner.invoke(cli, ["--decode", "--", "1"])
     assert result.exit_code == 0
+
+
+def test_decode_hyphen_between_token_ids_is_not_a_minus_sign():
+    runner = CliRunner()
+    expected = runner.invoke(cli, ["--decode", "13225 2375"])
+    result = runner.invoke(cli, ["--decode", "13225-2375"])
+    assert result.exit_code == 0
+    assert result.output == expected.output
